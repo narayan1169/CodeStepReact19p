@@ -1,17 +1,23 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
 
-function App() {
-  const [count, setCount] = useState(0)
+function App(){
+  
+  sum();
+  return(
+    <div>
+      <h1>First Component </h1>
+      <Colors />
+    </div>
 
-  return (
-    <>
-      <h1>Code Step by step</h1>
-      <h1>Hello React</h1>
-    </>
   )
 }
 
-export default App
+function Colors(){
+  return <h1>Red Colors</h1>
+}
+
+function sum(){
+  return 10+10;
+}
+
+export default App;
