@@ -1,23 +1,17 @@
-import { useState } from "react";
+import Login,{Profile,Setting, UserKey} from './UserComponent'
 
-function App(){
-  
-  sum();
-  return(
+function App() {
+  return (
     <div>
-      <h1>First Component </h1>
-      <Colors />
+      <h1>Importing and Exporting Components</h1>
+      <Login />
+      <Profile />
+      <Setting />
+      <h1>{UserKey}</h1>
     </div>
 
   )
 }
 
-function Colors(){
-  return <h1>Red Colors</h1>
-}
-
-function sum(){
-  return 10+10;
-}
 
 export default App;
