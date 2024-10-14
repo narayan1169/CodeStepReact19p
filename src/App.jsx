@@ -1,23 +1,14 @@
+import { useState } from "react"
 
-const fruit=(name)=>{
-    alert(name)
-} 
 
 function App() {
-    function callFun(){
-        alert("function called")
-    }
-
-    // const fruit=(name)=>{
-    //     alert(name)
-    // } 
-
-    
-
+ 
+const [data,setData]=useState(1)
     return (
         <div>
             <h1>Event and function call</h1>
-            <button onClick={()=>fruit("banana")}>Banana</button>
+            <h2>{data}</h2>
+            <button onClick={()=>setData("banana")}>Banana</button>
 
 
         </div>
