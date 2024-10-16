@@ -1,15 +1,14 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-
+import { useState } from "react"
 function App() {
-  const [count, setCount] = useState(0)
 
+  const [display,setDisplay]=useState(true)
   return (
     <>
-      <h1>Code Step by step</h1>
-      <h1>Hello React</h1>
+      <h1>Toggle in React js</h1>
+      <button onClick={()=>setDisplay(!display)}>Toggle</button>
+     {
+      display? <h1>Anil Sidhu</h1>:null
+     }
     </>
   )
 }
