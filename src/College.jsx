@@ -1,10 +1,7 @@
-function College({name}){
- 
-    return(
-        <div>
-            <h1>{name} </h1>
-        </div>
-    )
+function College(){
+    return(<div>
+        <h1>College Name</h1>
+    </div>)
 }
 
-export default College
+export default College;

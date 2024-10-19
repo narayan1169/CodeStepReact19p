@@ -1,13 +1,11 @@
-function User({user}){
- 
+function User({info}){
+    console.log(info);
+    
     return(
         <div>
-            <hr />
-            <h2>Name:{user.name}</h2>
-
-            <h2>Age: {user.age}</h2>
-            <h2>Email: {user.email}</h2>
-
+            <h1>Name : {info.name}</h1>
+            <h1>Age : {info.age}</h1>
+            <h1>Age : {info.email}</h1>
         </div>
     )
 }

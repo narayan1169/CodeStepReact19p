@@ -1,11 +1,8 @@
-function Student({name}){
-    return(
-        <div>
-            <hr />
-            <h1>Student Name:{name}</h1>
-            <hr />
-        </div>
-    )
+function Student({student}){
+    return(<div>
+        <h1>Student Name is :</h1>
+        <h1>{student}</h1>
+    </div>)
 }
 
 export default Student;

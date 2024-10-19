@@ -1,52 +1,29 @@
-import { useState } from "react"
 import College from "./College"
 import Student from "./Student"
 import User from "./User"
 
 function App() {
-  // let userName="Anil sidhu";
-  // let age=29;
-  // let email="anil@test.com"
-  let userObject={
-    name:"Anil sidhu",
-    age:"29",
-    email:"anil@test.com"
-  }
+ let user1={
+  name:"Anil sidhu",
+  age:29,
+  email:"anil sidhu"
+ }
 
-  let userObject2={
-    name:"Peter ",
-    age:"20",
-    email:"peter@test.com"
-  }
-
-  let userObject3={
-    name:"bruce ",
-    age:"24",
-    email:"bruce@test.com"
-  }
-
-  let collegeNames=['IET','DU','IIT','NIT','MIT']
-  const [student,setStudent]=useState()
+ let students=['anil','sam','peter','bruce']
   return (
     <div>
-    <h1>Props in React Js</h1>
+      <h1>Props in React Js</h1>
+      <hr />
+      <College />
+      <hr />
+      {/* <User name={name} age={age} /> */}
+      <User info={user1} />
+<hr />
+      <Student student={students[0]} />
+      <Student student={students[1]} />
+      <Student student={students[2]} />
+      <Student student={students[3]} />
 
-   { student && <Student name={student} />}
-   <button onClick={()=>setStudent("bhasker")}>Update student name</button>
-   
-    {/* <User name={userName} age={age} email={email}/> */}
-    {/* <College name={collegeNames[0]} />
-    <College name={collegeNames[1]} />
-    <College name={collegeNames[2]} /> */}
-
-
-
-    <User user={userObject}/>
-    <User user={userObject2}/>
-    <User user={userObject3}/>
-
-
-  
 
     </div>
   )
