@@ -1,29 +1,28 @@
-import College from "./College"
-import Student from "./Student"
 import User from "./User"
+import Wrapper from "./Wrapper"
 
 function App() {
- let user1={
-  name:"Anil sidhu",
-  age:29,
-  email:"anil sidhu"
- }
-
- let students=['anil','sam','peter','bruce']
   return (
     <div>
       <h1>Props in React Js</h1>
-      <hr />
-      <College />
-      <hr />
-      {/* <User name={name} age={age} /> */}
-      <User info={user1} />
-<hr />
-      <Student student={students[0]} />
-      <Student student={students[1]} />
-      <Student student={students[2]} />
-      <Student student={students[3]} />
+      <Wrapper color="orange">
+      <h1>Hello Everyone</h1>
+      </Wrapper>
 
+      <Wrapper color="blue">
+      <h1>Hello Anil</h1>
+      </Wrapper>
+
+      <Wrapper>
+      <h1>Hello Admin</h1>
+      <h2 style={{color:'red'}}>Please login</h2>
+      </Wrapper>
+      {/* <User name="Anil sidhu" />
+      <User name="sam" />
+
+      <User  name="bhasker"  />
+      <User  />
+      <User  /> */}
 
     </div>
   )
