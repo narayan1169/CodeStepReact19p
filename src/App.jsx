@@ -1,30 +1,20 @@
-import College from "./College"
-import Student from "./Student"
-import User from "./User"
+import { useState } from "react"
+import Clock from "./Clock"
 
 function App() {
- let user1={
-  name:"Anil sidhu",
-  age:29,
-  email:"anil sidhu"
- }
-
- let students=['anil','sam','peter','bruce']
+  const [color,setColor]=useState('green')
   return (
     <div>
-      <h1>Props in React Js</h1>
-      <hr />
-      <College />
-      <hr />
-      {/* <User name={name} age={age} /> */}
-      <User info={user1} />
-<hr />
-      <Student student={students[0]} />
-      <Student student={students[1]} />
-      <Student student={students[2]} />
-      <Student student={students[3]} />
+      <h1>Digital Clock in React js  React Js</h1>
+      <select onChange={(event)=>setColor(event.target.value)}>
+        <option value={"red"}>Red</option>
+        <option value={"blue"}>Blue</option>
+        <option value={"green"}>Green</option>
+        <option value={"orange"}>Orange</option>
 
-
+      </select>
+      <Clock color={color} />
+    
     </div>
   )
 }
