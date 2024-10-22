@@ -1,13 +1,31 @@
 import { useState } from "react";
 
 function App() {
-  const [val, setVal] = useState("")
+  const [name, setName] = useState('');
+  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('');
+
   return (
     <div>
-      <h1>Get Input field Value</h1>
-      <input type="text" value={val} onChange={(event) => setVal(event.target.value)} placeholder="Enter User Name" />
-      <h1>{val}</h1>
-      <button onClick={() => setVal("")}>Clear Value</button>
+      <h1>Controller Component</h1>
+      {/* <form action="" method="get"> */}
+      <input type="text" value={name} onChange={(event) => setName(event.target.value)} placeholder="Enter Name" />
+      <br /><br />
+      <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter password" />
+      <br /><br />
+      <input type="text" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Enter email" />
+      <br /><br />
+      <button>Submit</button>
+
+      <button onClick={() => { setEmail(''); setName(''); setPassword('') }}>clear</button>
+
+
+
+      <h3>{name}</h3>
+      <h3>{password}</h3>
+      <h3>{email}</h3>
+
+      {/* </form> */}
     </div>
   )
 }
