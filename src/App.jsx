@@ -1,3 +1,4 @@
+import User from "./User";
 
 function App() {
 
@@ -30,66 +31,14 @@ function App() {
   ]
   return (
     <div>
-      <h1>Loop in JSX with Map Function</h1>
-      <table border="1">
-        <thead>
-          <tr>
-            <td>Id</td>
-            <td>Name</td>
-            <td>Email</td>
-            <td>Age</td>
-            </tr>
-        </thead>
-        <tbody>
-          {
-            userData.map((user)=>(
-              <tr>
-              <td>{user.id}</td>
-              <td>{user.name}</td>
-              <td>{user.email}</td>
-              <td>{user.age}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-      <h1>Dummy Data</h1>
-      <table border="1">
-        <thead>
-          <tr>
-            <td>Id</td>
-            <td>Name</td>
-            <td>Email</td>
-            <td>Age</td>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>1</td>
-            <td>Anil</td>
-            <td>anil@test.com</td>
-            <td>30</td>
-          </tr>
-          <tr>
-            <td>1</td>
-            <td>Anil</td>
-            <td>anil@test.com</td>
-            <td>30</td>
-          </tr>
-          <tr>
-            <td>1</td>
-            <td>Anil</td>
-            <td>anil@test.com</td>
-            <td>30</td>
-          </tr>
-          <tr>
-            <td>1</td>
-            <td>Anil</td>
-            <td>anil@test.com</td>
-            <td>30</td>
-          </tr>
-        </tbody>
-      </table>
+      <h1>Reuse Component in Loop</h1>
+  {
+    userData.map((user)=>(
+      <div key={user.id}>
+        <User data={user} />
+      </div>
+    ))
+  }
     </div>
   )
 }
