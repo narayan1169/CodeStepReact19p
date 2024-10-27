@@ -1,44 +1,86 @@
-import User from "./User";
+import College from "./College";
 
 function App() {
 
-
-  const userData = [
+  const collegeData = [
     {
-      name: 'Anil',
-      age: '29',
-      email: "anil@test.com",
-      id: 1
+      name: "IET Alwar",
+      city: "Alwar",
+      website: "www.iet.com",
+      student: [
+        {
+          name: "Anil sidhu",
+          age: '29',
+          email: "anil@test.com"
+        },
+        {
+          name: "Peter",
+          age: '20',
+          email: "peter@test.com"
+        },
+        {
+          name: "Bruce",
+          age: '25',
+          email: "bruce@test.com"
+        }
+      ]
     },
     {
-      name: 'sam',
-      age: '34',
-      email: "sam@test.com",
-      id: 2
+      name: "IIT Delhi",
+      city: "Delhi",
+      website: "www.iit.com",
+      student: [
+        {
+          name: "Anil sidhu",
+          age: '29',
+          email: "anil@test.com"
+        },
+        {
+          name: "Peter",
+          age: '20',
+          email: "peter@test.com"
+        },
+        {
+          name: "Bruce",
+          age: '25',
+          email: "bruce@test.com"
+        }
+      ]
     },
     {
-      name: 'peter',
-      age: '20',
-      email: "peter@test.com",
-      id: 3
-    },
-    {
-      name: 'bruce',
-      age: '50',
-      email: "bruce@test.com",
-      id: 4
+      name: "KCIET Hisar",
+      city: "Hisar",
+      website: "www.kciet.com",
+      student: [
+        {
+          name: "Anil sidhu",
+          age: '29',
+          email: "anil@test.com"
+        },
+        {
+          name: "Peter",
+          age: '20',
+          email: "peter@test.com"
+        },
+        {
+          name: "Bruce",
+          age: '25',
+          email: "bruce@test.com"
+        }
+      ]
     }
   ]
   return (
     <div>
-      <h1>Reuse Component in Loop</h1>
-  {
-    userData.map((user)=>(
-      <div key={user.id}>
-        <User data={user} />
-      </div>
-    ))
-  }
+      {/* <h1>Nested Looping with Component</h1> */}
+      {
+        collegeData.map((college,index)=>(
+          <div key={index}>
+          <College college={college} />
+
+            </div>
+        ))
+      }
     </div>
   )
 }

@@ -1,8 +1,16 @@
-function Student({student}){
-    return(<div>
-        <h1>Student Name is :</h1>
-        <h1>{student}</h1>
-    </div>)
+const Student = ({ student }) => {
+    return (
+        <div>
+            <h3>Students</h3>
+            {
+                student.map((student) => (
+                    <ul>
+                        <li>Name :{student.name}</li>
+                    </ul>
+                ))
+            }
+        </div>
+    )
 }
 
-export default Student;
+export default Student
