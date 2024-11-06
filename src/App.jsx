@@ -1,86 +1,37 @@
-import College from "./College";
+import { useEffect, useState } from "react";
 
 function App() {
 
-  const collegeData = [
-    {
-      name: "IET Alwar",
-      city: "Alwar",
-      website: "www.iet.com",
-      student: [
-        {
-          name: "Anil sidhu",
-          age: '29',
-          email: "anil@test.com"
-        },
-        {
-          name: "Peter",
-          age: '20',
-          email: "peter@test.com"
-        },
-        {
-          name: "Bruce",
-          age: '25',
-          email: "bruce@test.com"
-        }
-      ]
-    },
-    {
-      name: "IIT Delhi",
-      city: "Delhi",
-      website: "www.iit.com",
-      student: [
-        {
-          name: "Anil sidhu",
-          age: '29',
-          email: "anil@test.com"
-        },
-        {
-          name: "Peter",
-          age: '20',
-          email: "peter@test.com"
-        },
-        {
-          name: "Bruce",
-          age: '25',
-          email: "bruce@test.com"
-        }
-      ]
-    },
-    {
-      name: "KCIET Hisar",
-      city: "Hisar",
-      website: "www.kciet.com",
-      student: [
-        {
-          name: "Anil sidhu",
-          age: '29',
-          email: "anil@test.com"
-        },
-        {
-          name: "Peter",
-          age: '20',
-          email: "peter@test.com"
-        },
-        {
-          name: "Bruce",
-          age: '25',
-          email: "bruce@test.com"
-        }
-      ]
-    }
-  ]
+const [counter,setCounter]=useState(0);
+const [data,setData]=useState(0);
+
+
+useEffect(()=>{
+
+  counterFunction();
+},[counter])
+
+useEffect(()=>{
+  callOnce
+},[])
+
+function counterFunction(){
+  console.log("counterFunction",counter);
+
+}
+  function callOnce(){
+    console.log("callOnce function called");
+    
+  }
+
+ 
+ 
   return (
     <div>
-      {/* <h1>Nested Looping with Component</h1> */}
-      {
-        collegeData.map((college,index)=>(
-          <div key={index}>
-          <College college={college} />
+      <h1>useEffect Hook</h1>
+      <button onClick={()=>setCounter(counter+1)} >Counter {counter}</button>
+      <button onClick={()=>setData(data+1)} >Data {data}</button>
 
-            </div>
-        ))
-      }
     </div>
   )
 }
