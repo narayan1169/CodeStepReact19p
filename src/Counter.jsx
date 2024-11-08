@@ -1,31 +1,23 @@
-import { useEffect } from "react";
+import { useEffect } from "react"
 
 const Counter = ({ count, data }) => {
 
-    const handleCounter = () => {
-        console.log("handleCounter called");
-
-    }
-
-    const handleData = () => {
-        console.log("handleData called");
-
-    }
-
-    useEffect(() => {
-        handleCounter();
-
-    }, [])
+useEffect(()=>{
+console.log("mounting phase only");
+},[])
 
 
-    useEffect(() => {
-        handleData()
-    }, [count, data])
+useEffect(()=>{
+    console.log("update phase only");
+    },[count])
 
-
-
-
-
+    useEffect(()=>{
+        return ()=>{
+            console.log("unmount phase only");
+            
+        }
+    },[])
+   
     return (
         <div>
             <h1>Counter Value {count}</h1>
