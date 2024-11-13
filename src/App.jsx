@@ -1,112 +1,23 @@
-import './css/style.css'
+import UserProfile from "./UserProfile"
+
 function App() {
 
 
   return (
     <>
-    <h1 className="heading">External Style</h1>
-    <div className='container'>
-    <div className='user-card'>
-      <div>
-        <img className='img-style' src='https://www.w3schools.com/howto/img_avatar.png' />
-      </div>
-      <div className='text-wrap'>
-        <h4>Anil Sidhu</h4>
-        <p>Software developer</p>
-      </div>
-    </div>
-    <div className='user-card'>
-      <div>
-        <img className='img-style' src='https://www.w3schools.com/howto/img_avatar.png' />
-      </div>
-      <div className='text-wrap'>
-        <h4>Anil Sidhu</h4>
-        <p>Software developer</p>
-      </div>
-    </div>
-    <div className='user-card'>
-      <div>
-        <img className='img-style' src='https://www.w3schools.com/howto/img_avatar.png' />
-      </div>
-      <div className='text-wrap'>
-        <h4>Anil Sidhu</h4>
-        <p>Software developer</p>
-      </div>
-    </div><div className='user-card'>
-      <div>
-        <img className='img-style' src='https://www.w3schools.com/howto/img_avatar.png' />
-      </div>
-      <div className='text-wrap'>
-        <h4>Anil Sidhu</h4>
-        <p>Software developer</p>
-      </div>
-    </div><div className='user-card'>
-      <div>
-        <img className='img-style' src='https://www.w3schools.com/howto/img_avatar.png' />
-      </div>
-      <div className='text-wrap'>
-        <h4>Anil Sidhu</h4>
-        <p>Software developer</p>
-      </div>
-    </div><div className='user-card'>
-      <div>
-        <img className='img-style' src='https://www.w3schools.com/howto/img_avatar.png' />
-      </div>
-      <div className='text-wrap'>
-        <h4>Anil Sidhu</h4>
-        <p>Software developer</p>
-      </div>
-    </div><div className='user-card'>
-      <div>
-        <img className='img-style' src='https://www.w3schools.com/howto/img_avatar.png' />
-      </div>
-      <div className='text-wrap'>
-        <h4>Anil Sidhu</h4>
-        <p>Software developer</p>
-      </div>
-    </div><div className='user-card'>
-      <div>
-        <img className='img-style' src='https://www.w3schools.com/howto/img_avatar.png' />
-      </div>
-      <div className='text-wrap'>
-        <h4>Anil Sidhu</h4>
-        <p>Software developer</p>
-      </div>
-    </div><div className='user-card'>
-      <div>
-        <img className='img-style' src='https://www.w3schools.com/howto/img_avatar.png' />
-      </div>
-      <div className='text-wrap'>
-        <h4>Anil Sidhu</h4>
-        <p>Software developer</p>
-      </div>
-    </div><div className='user-card'>
-      <div>
-        <img className='img-style' src='https://www.w3schools.com/howto/img_avatar.png' />
-      </div>
-      <div className='text-wrap'>
-        <h4>Anil Sidhu</h4>
-        <p>Software developer</p>
-      </div>
-    </div><div className='user-card'>
-      <div>
-        <img className='img-style' src='https://www.w3schools.com/howto/img_avatar.png' />
-      </div>
-      <div className='text-wrap'>
-        <h4>Anil Sidhu</h4>
-        <p>Software developer</p>
-      </div>
-    </div><div className='user-card'>
-      <div>
-        <img className='img-style' src='https://www.w3schools.com/howto/img_avatar.png' />
-      </div>
-      <div className='text-wrap'>
-        <h4>Anil Sidhu</h4>
-        <p>Software developer</p>
-      </div>
+    <h1  >Style with CSS Module in React js</h1>
+    <div style={{display:"flex", flexWrap:"wrap"}}>
+    <UserProfile />
+    <UserProfile />
+    <UserProfile />
+    <UserProfile />
+    <UserProfile />
+    <UserProfile />
+    <UserProfile />
+    <UserProfile />
+    <UserProfile />
     </div>
 
-    </div>
     </>
   )
 }
