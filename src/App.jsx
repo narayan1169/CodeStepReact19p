@@ -1,41 +1,55 @@
-import { useRef } from "react"
+import { useRef } from "react";
+
 function App() {
-  const inputRef = useRef(null);
-  const h1Ref = useRef(null);
 
-  const inputHandler = () => {
-    console.log(inputRef);
-    inputRef.current.focus();
-    inputRef.current.style.color = 'red'
-    inputRef.current.placeholder = "enter password"
-    inputRef.current.value = "123"
+  const userRef=useRef();
+  const passwordRef=useRef();
 
+
+  const handleForm=(event)=>{
+   event.preventDefault();
+   const user= document.querySelector("#user").value;
+   const password= document.querySelector("#password").value;
+
+   console.log(user,password);
+   
   }
 
-  const toggleHandler = () => {
+ const handleFormRef=(event)=>{
+  event.preventDefault()
+  const user= userRef.current.value
+  const password= passwordRef.current.value
 
-    if (inputRef.current.style.display != 'none') {
-      inputRef.current.style.display = 'none'
-    } else {
-      inputRef.current.style.display = 'inline'
-    }
-  }
+  console.log("handleFormRef",user,password);
 
-  const h1handler = () => {
-    h1Ref.current.style.color = "green"
-  }
+  
+ }
   return (
     <>
-      <h1>useRef</h1>
-      <button onClick={toggleHandler}>Toggle</button>
+     <h1>Uncontrolled Component</h1>
+     <form action="" method="post" onSubmit={handleForm}>
+      <input type="text" id="user" placeholder="enter user name" />
+      <br /><br />
+      <input type="password" id="password" placeholder="enter user password" />
+      <br /><br />
+      <button>
+        Submit
+      </button>
 
-      <input ref={inputRef} type="text" placeholder="Enter user name" />
-      <button onClick={inputHandler}>Focus on Input field</button>
+     </form>
 
-      <h1 ref={h1Ref}>Code Step by step</h1>
-      <button onClick={h1handler}>Handler</button>
+     <hr />
+     <h1>Uncontrolled Component with useRef</h1>
+     <form action="" method="post" onSubmit={handleFormRef}>
+      <input type="text" ref={userRef} id="userRef" placeholder="enter user name" />
+      <br /><br />
+      <input type="password" ref={passwordRef} id="passwordRef" placeholder="enter user password" />
+      <br /><br />
+      <button>
+        Submit with Ref
+      </button>
 
-
+     </form>
     </>
   )
 }
