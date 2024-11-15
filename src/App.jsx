@@ -1,18 +1,21 @@
-import { useState } from "react"
 
+import { useRef, useState } from "react"
+import User from "./User"
 
 function App() {
- 
-const [data,setData]=useState(1)
-    return (
-        <div>
-            <h1>Event and function call</h1>
-            <h2>{data}</h2>
-            <button onClick={()=>setData("banana")}>Banana</button>
+  const input = useRef(null);
 
+  const updateData = () => {
+    input.current.focus()
+  }
+  return (
+    <>
+      <h1>Call Parent component Function from child component</h1>
+      <User ref={input} />
+      <button onClick={updateData}>Update InputBox</button>
 
-        </div>
-    )
+    </>
+  )
 }
 
 export default App
