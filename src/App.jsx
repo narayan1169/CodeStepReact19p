@@ -1,19 +1,21 @@
-
-import { useRef, useState } from "react"
-import User from "./User"
+import { useRef } from "react"
+import UserInput from "./UserInput";
 
 function App() {
-  const input = useRef(null);
+  const inputRef=useRef(null)
 
-  const updateData = () => {
-    input.current.focus()
+  const updateInput=()=>{
+   inputRef.current.value=1000;
+   inputRef.current.focus();
+   inputRef.current.style.color="red"
+    
   }
   return (
     <>
-      <h1>Call Parent component Function from child component</h1>
-      <User ref={input} />
-      <button onClick={updateData}>Update InputBox</button>
-
+      <h1>Forward Ref</h1>
+      <UserInput ref={inputRef} />
+      <button onClick={updateInput}>Update Input field</button>
+  
     </>
   )
 }
