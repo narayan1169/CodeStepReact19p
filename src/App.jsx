@@ -1,53 +1,45 @@
-import { useState } from "react";
-
+import { useActionState } from 'react'
 export default function App() {
-const [data,setData]=useState([
-  'anil','sam','peter','tony'
-])
 
-const [dataDetails,setDataDetails]=useState([
-  { name:'anil',age:'29'},
-  { name:'sam',age:'25'},
-  { name:'peter',age:'33'},
-])
+  const handleSubmit = async (previousData, formData) => {
+    let name = formData.get('name');
+    let password = formData.get('password');
 
-const handleUser=(name)=>{
+    await new Promise(res => setTimeout(res, 2000))
+    // console.log("handleSubmit called",name,password);
+    if (name && password) {
+      return { message: 'Data Submitted', name, password }
+    } else {
+      return { error: 'Failed to Submit. Enter proper data', name, password }
+    }
 
- data[data.length-1]=name;
- console.log(data);
- setData([...data])
- 
-}
+  }
+  const [data, action, pending] = useActionState(handleSubmit, undefined)
+  console.log(data);
 
-const handleAge=(age)=>{
-
-  dataDetails[dataDetails.length-1].age=age;
-  console.log(dataDetails);
-  setDataDetails([...dataDetails])
-  
- }
   return (
     <div>
-      <h1>Updating Array in State</h1>
-      <input type="text" placeholder="enter last user name"
-      onChange={(e)=>handleUser(e.target.value)}
-       />
-      {
-        data.map((item,index)=>(
-          <h3 key={index}>{item}</h3>
-        ))
-      }
-     
-     <hr />
+      <h1>useActionState Hook in React js</h1>
+      <form action={action}>
+        <input defaultValue={data?.name} type="text" placeholder="enter name" name="name" />
+        <br /><br />
+        <input defaultValue={data?.password} type="password" placeholder="enter password" name="password" />
+        <br /><br />
+        <button disabled={pending} >Submit data</button>
+        <br />
 
-     <input type="text" placeholder="enter last user age"
-      onChange={(e)=>handleAge(e.target.value)}
-       />
-     {
-      dataDetails.map((item,index)=>(
-        <h4 key={index}>{item.name}, {item.age}</h4>
-      ))
-     }
+      </form>
+      {
+        data?.error && <span style={{ color: 'red' }}>{data?.error}</span>
+      }
+      {
+        data?.message && <span style={{ color: 'green' }}>{data?.message}</span>
+      }
+
+      <h3>Name : {data?.name}</h3>
+      <h3>Password : {data?.password}</h3>
+
+
     </div>
   );
 }
