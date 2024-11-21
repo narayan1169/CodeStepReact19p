@@ -1,41 +1,53 @@
 import { useState } from "react";
 
 export default function App() {
+const [data,setData]=useState([
+  'anil','sam','peter','tony'
+])
 
-  const [data, setData] = useState({
-    name: 'Anil',
-    address: {
-      city: 'Delhi',
-      country: 'India'
-    }
-  })
+const [dataDetails,setDataDetails]=useState([
+  { name:'anil',age:'29'},
+  { name:'sam',age:'25'},
+  { name:'peter',age:'33'},
+])
 
-  const handleName = (val) => {
-    data.name = val
+const handleUser=(name)=>{
 
-    setData({ ...data })
+ data[data.length-1]=name;
+ console.log(data);
+ setData([...data])
+ 
+}
 
-  }
-  const handleCity = (city) => {
-    data.address.city = city;
-    console.log(data);
-    setData({ ...data, address: { ...data.address, city } })
+const handleAge=(age)=>{
 
-
-  }
+  dataDetails[dataDetails.length-1].age=age;
+  console.log(dataDetails);
+  setDataDetails([...dataDetails])
+  
+ }
   return (
     <div>
-      <h1>Updating Objects in State</h1>
+      <h1>Updating Array in State</h1>
+      <input type="text" placeholder="enter last user name"
+      onChange={(e)=>handleUser(e.target.value)}
+       />
+      {
+        data.map((item,index)=>(
+          <h3 key={index}>{item}</h3>
+        ))
+      }
+     
+     <hr />
 
-      <input type="text" placeholder="update name"
-        onChange={(event) => handleName(event.target.value)} />
-      <input type="text" placeholder="update city"
-        onChange={(event) => handleCity(event.target.value)} />
-      <h2>Name :{data.name}</h2>
-      <h2>City :{data.address.city}</h2>
-      <h2>Country :{data.address.country}</h2>
-
-
+     <input type="text" placeholder="enter last user age"
+      onChange={(e)=>handleAge(e.target.value)}
+       />
+     {
+      dataDetails.map((item,index)=>(
+        <h4 key={index}>{item.name}, {item.age}</h4>
+      ))
+     }
     </div>
   );
 }
