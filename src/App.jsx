@@ -1,45 +1,29 @@
-import { useId } from "react"
+import { useState } from "react";
+import College from "./College";
+import { SubjectContext } from "./ContextData";
 
 export default function App() {
- 
+  const [subject,setSubject]=useState('')
+  return (
+    <div style={{backgroundColor:'yellow', padding:10}}>
+     <SubjectContext.Provider value={subject}>
+      <select value={subject} onChange={(event)=>setSubject(event.target.value)}>
+        <option value="">Select Subject</option>
+        <option value="Maths">Maths</option>
+        <option value="History">History</option>
+        <option value="English">English</option>
 
-return(
-  <div>
-<UserForm />
-<hr />
-<UserForm />
+      </select>
+     <h1>Context API</h1>
+     <button onClick={()=>setSubject('')} >Clear Subject</button>
+     <College />
+     </SubjectContext.Provider>
 
-  </div>
-)
-  
+    </div>
+  )
+
 }
 
 
-function UserForm() {
-  const user =useId();
-
-
-return(
-  <div>
- <form action="">
-  <label htmlFor={user+"name"}>Enter User Name</label>
-  <input id={user+"name"} type="text" placeholder="enter name" />
-  <br /><br />
-  <label htmlFor={user+"password"}>Enter User password</label>
-  <input id={user+"password"} type="text" placeholder="enter password" />
-  <br /><br />
-  <label htmlFor={user+"skills"}>Enter User Skills</label>
-  <input id={user+"skills"} type="text" placeholder="enter skills" />
-
-  <br /><br />
-  <input id={user+"terms"} type="checkbox" placeholder="enter skills" />
-  <label htmlFor={user+"terms"}>Terms and Condition</label>
-
- </form>
-
-  </div>
-)
-  
-}
 
 
