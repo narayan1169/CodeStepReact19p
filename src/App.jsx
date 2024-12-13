@@ -1,15 +1,20 @@
+import { BrowserRouter, Routes, Route ,Link, NavLink} from "react-router";
+import Home from "./Home";
+import About from "./About";
 
 export default function App() {
 
-  function Child(){
-    return <h1>Child Component</h1>
-  }
-  
-  
   return (
     <div>
-     <h1>Parent component</h1>
-     <Child />
+    <NavLink to="/">Home</NavLink>
+    <NavLink to="/about">About</NavLink>
+
+      <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/about" element={<About />} />
+
+    </Routes>
+   
     </div>
   )
 
