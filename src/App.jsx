@@ -1,41 +1,46 @@
 import { useEffect, useState } from "react";
+
 import './App.css'
 export default function App() {
-  const [usersData, setUsersData] = useState([]);
-  useEffect(() => {
-    getUsersData();
-  }, [])
 
-  async function getUsersData() {
-    const url = "https://dummyjson.com/users";
+  const [userData,setUserData]=useState([]) 
+  const [loading,setLoading]=useState(false)
+  useEffect(()=>{
+    setLoading(true)
+    getUserData();
+  },[])
+
+  const getUserData = async()=>{
+    const url="http://localhost:3000/users";
     let response = await fetch(url);
-    response = await response.json()
-
-    setUsersData(response.users)
-
+    response = await response.json();
+    console.log(response);
+    setUserData(response)
+    setLoading(false)
+    
   }
-
-  console.log(usersData);
-
   return (
     <div>
-      <h1>Fetch data from API</h1>
+      <h1>Integrate JSON Server API and Loader</h1>
       <ul className="user-list user-list-head">
-        <li>Fist Name</li>
-        <li>Last Name</li>
-        <li>Age</li>
+          <li>Name</li>
+          <li>Age</li>
+          <li>Email</li>
 
-      </ul>
+         </ul>
       {
-        usersData && usersData.map((user) => (
-          <ul className="user-list">
-            <li>{user.firstName}</li>
-            <li>{user.lastName}</li>
-            <li>{user.age}</li>
+        !loading?
+        userData.map((user)=>(
+         <ul key={user.name} className="user-list">
+          <li>{user.name}</li>
+          <li>{user.age}</li>
+          <li>{user.email}</li>
 
-          </ul>
+         </ul>
         ))
+        :<h1>Data Loading...</h1>
       }
+   
     </div>
   )
 }
