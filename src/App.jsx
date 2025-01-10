@@ -1,29 +1,45 @@
+import { useState } from "react"
 
-import { NavLink, Route, Routes } from 'react-router'
-import './App.css'
-import UserAdd from './UserAdd'
-import UserList from './UserList'
-import UserEdit from './UserEdit'
 export default function App() {
 
+  const colors=JSON.parse( localStorage.getItem('color'))
+  const [r, setR] = useState(colors && colors.r?colors.r:0);
+  const [g, setG] = useState(colors && colors.g?colors.g:0);
+  const [b, setB] = useState(colors && colors.b?colors.b:0);
+
+  const save = () => {
+    console.log("saved");
+
+    localStorage.setItem("color",JSON.stringify({r,g,b}))
+
+  }
 
   return (
     <div>
-      <ul className='nav-list'>
-        <li>
-          <NavLink to="/">List</NavLink>
-        </li>
-        <li><NavLink to="/add">Add User</NavLink></li>
-      </ul>
-   {/* <h1>Make Routes and Pages for Add User and User List UI</h1> */}
- 
-  <Routes >
-    <Route path="/" element={<UserList />} />
-    <Route path="/add" element={<UserAdd />} />
-    <Route path="/edit/:id" element={<UserEdit />} />
+      <h1>Color Mixer</h1>
+      <div style={{ backgroundColor: 'rgb(' + r + ',' + g + ',' + b + ')', height: 200, width: 200 }}>
 
-
-  </Routes>
+      </div>
+      <label htmlFor="">Red</label>
+      <input type="range"
+        value={r}
+        onChange={(event) => setR(event.target.value)} min={0} max={255} />
+      <br />
+      <br />
+      <label htmlFor="">Green</label>
+      <input type="range" min={0} max={255}
+        value={g}
+        onChange={(event) => setG(event.target.value)} />
+      <br />
+      <br />
+      <label htmlFor="">Blue</label>
+      <input type="range" min={0} max={255}
+        value={b}
+        onChange={(event) => setB(event.target.value)}
+      />
+      <br />
+      <br />
+      <button onClick={save} >Save Color Combination</button>
     </div>
   )
 }
