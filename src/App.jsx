@@ -1,28 +1,45 @@
-import { useState } from "react";
 
+import { useState } from 'react';
+import './App.css'
 function App() {
-  const [users,setUsers]=useState([]);
-  const [user,setUser]=useState('');
-  const handleAddUsers=()=>{
-    setUsers([...users,user])
+
+const [name,setName]=useState('');
+const [nameErr,setNameErr]=useState(); 
+
+const [password,setPassword]=useState('');
+const [passErr,setPassErr]=useState(); 
+
+const handleName=(event)=>{
+  console.log(event.target.value);
+  if(event.target.value.length>5){
+    setNameErr("Please enter valid username. only 5 characters allowed ")
+  }else{
+    setNameErr()
   }
-const total=users.length;
-const last= users[users.length-1];
-const unique= [...new Set(users)].length
+  
+}
+
+const handlePassword=(event)=>{
+  let regex= /^[A-Z0-9]+$/i;
+  if(regex.test(event.target.value)){
+    setPassErr()
+   
+  }else{
+    setPassErr("Please enter valid password. only numbers and alphabets allowed ")
+  }
+  
+}
 
   return (
     <div>
-      <h2>Total User : {total} </h2>
-      <h2>Last User : {last}</h2>
-      <h2>Unique Total User : {unique}</h2>
+      <input className={nameErr?'error':''} type="text" onChange={handleName} placeholder='enter name ' />
+      <span className='red-color'>{nameErr && nameErr}</span>
+      <br /><br />
+      <input className={passErr?'error':''} type="text" placeholder='enter password' onChange={handlePassword} />
+      <span className='red-color'>{passErr && passErr}</span>
+      <br /><br />
+      <button disabled={passErr || nameErr} >Login</button>
 
-    <input type="text" onChange={(event)=>setUser(event.target.value)} placeholder="add new user" />
-    <button onClick={handleAddUsers} >Add User</button>
-    {
-      users.map((item,index)=>(
-        <h4 key={index}>{item}</h4>
-      ))
-    }
     </div>
 
   );
