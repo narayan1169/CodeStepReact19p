@@ -9,7 +9,7 @@ function Header() {
                 <NavLink className="text-purple-600 hover:border-b-1 mx-5">Add Question</NavLink>
                 <NavLink to={"categories"} className="text-purple-600 hover:border-b-1 mx-5">Category</NavLink>
                 <NavLink className="text-purple-600 hover:border-b-1 mx-5">Login</NavLink>
-                <NavLink className="text-purple-600 hover:border-b-1 mx-5">Sign Up</NavLink>
+                <NavLink className="text-purple-600 hover:border-b-1 mx-5 ">Sign Up</NavLink>
             </div>
 
         </nav>
